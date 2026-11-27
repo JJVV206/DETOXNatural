@@ -3,18 +3,69 @@ import ServicePage from "../components/ServicePage.astro";
 import naturalMedicineImage from "../images/imageSeven.png";
 
 const benefits = [
-  { title: "Fitoterapia", description: "Plantas y extractos según tu proceso." },
-  { title: "Equilibrio digestivo", description: "Apoyo para tu bienestar cotidiano." },
-  { title: "Manejo emocional", description: "Recursos de bienestar que complementan tu proceso." },
-  { title: "Energía natural", description: "Rutinas que acompañan tu vitalidad." },
-  { title: "Bienestar integral", description: "Cuerpo, mente y emociones en diálogo." },
-  { title: "Guía personalizada", description: "Recomendaciones pensadas para ti." }
+  { title: "Fitoterapia", description: "Orientación sobre plantas medicinales según tu caso." },
+  { title: "Uso informado", description: "Revisamos tus necesidades antes de cada recomendación." },
+  { title: "Hábitos de bienestar", description: "Ideas para acompañar tu rutina cotidiana." },
+  { title: "Manejo emocional", description: "Acompañamiento para integrar cuerpo y emociones." },
+  { title: "Enfoque integral", description: "Consideramos tu historia y estilo de vida." },
+  { title: "Seguimiento", description: "Ajustamos las recomendaciones contigo." }
 ];
 
 const steps = [
-  { title: "Escuchamos tu historia", description: "Revisamos tus necesidades, hábitos y objetivos." },
-  { title: "Diseñamos tu guía", description: "Integramos fitoterapia y recomendaciones de bienestar." },
-  { title: "Damos seguimiento", description: "Ajustamos el acompañamiento conforme a tu proceso." }
+  { title: "Conocemos tu caso", description: "Conversamos sobre tu historia, hábitos y objetivos." },
+  { title: "Preparamos tu guía", description: "Consideramos fitoterapia y recomendaciones de bienestar." },
+  { title: "Revisamos contigo", description: "Damos seguimiento y ajustamos la orientación." }
+];
+
+const topicGroups = [
+  {
+    title: "Metabólico y digestivo",
+    items: ["Diabetes tipo 1 y 2", "Hígado graso", "Colesterol y triglicéridos altos", "Intestino irritable", "Gastritis, colitis y reflujo", "Estreñimiento", "Sobrepeso y obesidad"]
+  },
+  {
+    title: "Emociones y descanso",
+    items: ["Ansiedad y pánico", "Estrés y agotamiento", "Estado de ánimo", "Insomnio", "Migraña y cefalea", "Fatiga"]
+  },
+  {
+    title: "Dolor y movimiento",
+    items: ["Dolor lumbar y ciática", "Artritis y artrosis", "Fibromialgia", "Tendinitis", "Lesiones deportivas", "Rigidez muscular y articular"]
+  },
+  {
+    title: "Respiratorio y circulatorio",
+    items: ["Presión arterial alta", "Asma y alergias", "Bronquitis crónica", "Palpitaciones", "Circulación"]
+  },
+  {
+    title: "Salud femenina y masculina",
+    items: ["Síndrome premenstrual y dolor menstrual", "Fertilidad y desequilibrios hormonales", "Menopausia y andropausia", "Próstata", "Quistes ováricos y miomas"]
+  }
+];
+
+const approachGroups = [
+  {
+    title: "Hígado · laboratorio principal",
+    summary: "Hígado graso, enzimas elevadas; la MTC también relaciona este sistema con ira y frustración.",
+    approach: "Fitoterapia específica, puntos del meridiano del hígado y orientación alimentaria."
+  },
+  {
+    title: "Riñones · energía vital",
+    summary: "Fatiga y dolor lumbar; la MTC también relaciona este sistema con el miedo.",
+    approach: "Fitoterapia, técnicas de respiración y orientación sobre alimentación."
+  },
+  {
+    title: "Corazón · centro emocional",
+    summary: "Ansiedad, palpitaciones e insomnio.",
+    approach: "Fitoterapia, puntos de acupuntura y técnicas para el manejo emocional."
+  },
+  {
+    title: "Pulmones · respiración",
+    summary: "Asma, alergias respiratorias y tristeza, desde la perspectiva de la MTC.",
+    approach: "Ejercicios respiratorios, plantas y orientación alimentaria."
+  },
+  {
+    title: "Estómago y bazo · digestión",
+    summary: "Gastritis, digestiones pesadas y preocupación excesiva, desde la perspectiva de la MTC.",
+    approach: "Acupuntura, fitoterapia y técnicas de manejo emocional."
+  }
 ];
 
 const testimonials = [
@@ -26,19 +77,21 @@ const testimonials = [
 
 <ServicePage
   title="Medicina Natural | DETOXNatural"
-  description="Programas de medicina natural y fitoterapia para acompañar tu bienestar integral."
+  description="Orientación personalizada en medicina natural, fitoterapia y hábitos de bienestar."
   currentPath="/medicina-natural"
   category="Fitoterapia y bienestar"
   serviceName="Medicina natural"
   heroImage="/images/hero-medicina-natural.png"
   heroPosition="72% center"
-  introTitle="Naturaleza para tu equilibrio"
-  introText="Un acompañamiento que integra fitoterapia, hábitos y bienestar cotidiano."
+  introTitle="Medicina natural con orientación personalizada"
+  introText="Un acompañamiento que considera fitoterapia, tus hábitos y tus objetivos de bienestar."
   introImage={naturalMedicineImage}
   introImageAlt="Plantas y elementos de medicina natural"
-  benefitsTitle="Apoyo que nace de la naturaleza"
-  benefitsLead="Una mirada integral para acompañar tu cuerpo con intención."
+  benefitsTitle="Fitoterapia y bienestar"
+  benefitsLead="Conoce opciones de acompañamiento natural valoradas según tu caso."
   {benefits}
+  {topicGroups}
+  {approachGroups}
   stepsTitle="Tu proceso, paso a paso"
   {steps}
   {testimonials}

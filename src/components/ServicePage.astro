@@ -6,6 +6,8 @@ import type { ImageMetadata } from "astro";
 type Benefit = { title: string; description: string };
 type Step = { title: string; description: string };
 type Testimonial = { quote: string; name: string; role: string };
+type TopicGroup = { title: string; items: string[] };
+type ApproachGroup = { title: string; summary: string; approach: string };
 
 interface Props {
   title: string;
@@ -22,6 +24,8 @@ interface Props {
   benefitsTitle: string;
   benefitsLead: string;
   benefits: Benefit[];
+  topicGroups?: TopicGroup[];
+  approachGroups?: ApproachGroup[];
   stepsTitle: string;
   steps: Step[];
   testimonials: Testimonial[];
@@ -50,6 +54,8 @@ const {
   benefitsTitle,
   benefitsLead,
   benefits,
+  topicGroups = [],
+  approachGroups = [],
   stepsTitle,
   steps,
   testimonials,
@@ -87,6 +93,21 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
     </section>
 
     <div class="service-content">
+      <section class="service-intake" aria-labelledby="service-intake-title">
+        <div class="service-shell service-intake-card">
+          <div class="service-intake-price">
+            <p class="service-kicker">Primera visita</p>
+            <h2 id="service-intake-title">Valoración integral</h2>
+            <p class="service-intake-duration">60 minutos <span>·</span> <strong>$650 MXN</strong></p>
+            <p class="service-intake-mode">Disponible presencial o en línea.</p>
+          </div>
+          <div class="service-intake-details">
+            <p>Incluye valoración desde la MTC, historia clínica, meridianos y revisión de hábitos alimenticios y emocionales.</p>
+            <p>En modalidad presencial se agregan 30 minutos iniciales de acupuntura y auriculoterapia.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="incluye" class="service-intro">
         <div class="service-shell service-intro-grid" data-reveal-pair>
           <div>
@@ -120,6 +141,52 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
         </div>
       </section>
 
+      {topicGroups.length > 0 && (
+        <section id="motivos-consulta" class="service-topics">
+          <div class="service-shell">
+            <div class="service-topics-heading" data-reveal-header>
+              <p class="service-kicker">Medicina natural</p>
+              <h2>Motivos de consulta que podemos revisar</h2>
+              <p>La valoración considera tu historia y define si un acompañamiento complementario es adecuado para ti.</p>
+            </div>
+            <div class="service-topic-grid" data-reveal-cards>
+              {topicGroups.map((group, index) => (
+                <article class="service-topic-card">
+                  <span class="service-topic-index">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <p class="service-topic-note">La fitoterapia puede interactuar con medicamentos. Comenta cualquier tratamiento que uses y no lo suspendas sin consultar a tu profesional de salud.</p>
+          </div>
+        </section>
+      )}
+
+      {approachGroups.length > 0 && (
+        <section class="service-approach">
+          <div class="service-shell">
+            <div class="service-topics-heading" data-reveal-header>
+              <p class="service-kicker">Perspectiva MTC</p>
+              <h2>Un enfoque que considera el cuerpo de forma integral</h2>
+              <p>Conceptos de la Medicina Tradicional China y opciones de acompañamiento descritas por DETOXNatural.</p>
+            </div>
+            <div class="service-approach-list" data-reveal-cards>
+              {approachGroups.map((group) => (
+                <details class="service-approach-item">
+                  <summary>{group.title}<span aria-hidden="true">＋</span></summary>
+                  <p><strong>Situaciones mencionadas:</strong> {group.summary}</p>
+                  <p><strong>Opciones descritas:</strong> {group.approach}</p>
+                </details>
+              ))}
+            </div>
+            <p class="service-topic-note">La fitoterapia puede interactuar con medicamentos. No suspendas ni modifiques tratamientos prescritos sin consultarlo con tu profesional de salud.</p>
+          </div>
+        </section>
+      )}
+
       <section id="proceso" class="service-steps">
         <div class="service-shell service-steps-shell">
           <h2 data-reveal-header>{stepsTitle}</h2>
@@ -140,7 +207,7 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
 
       <section id="testimonios" class="service-testimonials">
         <div class="service-shell">
-          <h2 data-reveal-header>Historias de bienestar</h2>
+          <h2 data-reveal-header>Experiencias de consulta</h2>
           <div class="service-testimonial-grid" data-reveal-cards>
             {testimonials.map((testimonial) => (
               <article>
@@ -155,8 +222,8 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
 
       <section class="service-final-cta">
         <div class="service-final-copy" data-reveal-header>
-          <h2>¿Listo para empezar?</h2>
-          <p>Agenda tu consulta y conoce un plan pensado para ti.</p>
+          <h2>¿Quieres conocer tus opciones?</h2>
+          <p>Agenda una valoración y conversa sobre tus necesidades.</p>
           <a href="/contacto#agenda" class="service-agenda-action">Agenda tu consulta</a>
         </div>
       </section>
@@ -182,6 +249,16 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
     .service-secondary-action { border: 1px solid rgb(255 255 255 / .42); background: rgb(255 255 255 / .06); color: #fff; backdrop-filter: blur(8px); }
     .service-secondary-action:hover { background: rgb(255 255 255 / .14); }
     .service-shell { width: min(100% - 2rem, 1152px); margin-inline: auto; }
+    .service-intake { padding: 1.25rem 0 0; background: linear-gradient(135deg, var(--service-deep), var(--service-middle)); }
+    .service-intake-card { display: grid; gap: 1.25rem; border: 1px solid var(--service-line); border-radius: 1.5rem; padding: 1.25rem; background: linear-gradient(145deg, var(--service-panel), var(--service-panel-end)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 18px 36px rgb(0 0 0 / .14); }
+    .service-intake-price .service-kicker { margin: 0 0 .5rem; color: #d6a7d9; font-size: .7rem; }
+    .service-intake-price h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+    .service-intake-duration { margin: .55rem 0 0; font-size: .95rem; }
+    .service-intake-duration strong { color: #e7c37b; font-size: 1.25rem; }
+    .service-intake-duration span { padding-inline: .3rem; color: #b779bb; }
+    .service-intake-mode { margin: .25rem 0 0; font-size: .82rem; }
+    .service-intake-details { display: grid; align-content: center; gap: .5rem; border-top: 1px solid var(--service-line); padding-top: 1rem; }
+    .service-intake-details p { margin: 0; font-size: .9rem; line-height: 1.5; }
     .service-content h2 { margin: 0; color: #fff; font-size: clamp(1.85rem, 3.5vw, 3rem); line-height: 1.08; letter-spacing: -.035em; }
     .service-content h3 { margin: 0; color: #fff; font-size: 1rem; }
     .service-content p { color: #d9d2b6; }
@@ -200,6 +277,26 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
     .service-benefit-point:last-child { border-bottom: 0; }
     .service-benefit-point > span { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: 1px solid rgb(194 123 198 / .7); border-radius: 999px; background: rgb(128 65 132 / .2); color: #e9c9eb; font-size: .7rem; font-weight: 700; }
     .service-benefit-point p { margin: .25rem 0 0; font-size: .875rem; line-height: 1.45; }
+    .service-topics { padding: 5rem 0; background: radial-gradient(circle at 90% 5%, color-mix(in srgb, var(--service-glow) 18%, transparent), transparent 32%), linear-gradient(145deg, var(--service-deep), color-mix(in srgb, var(--service-middle) 65%, var(--service-deep))); }
+    .service-approach { padding: 4rem 0; background: linear-gradient(135deg, var(--service-middle), var(--service-deep)); }
+    .service-approach-list { display: grid; gap: .75rem; margin-top: 1.5rem; }
+    .service-approach-item { border: 1px solid var(--service-line); border-radius: 1rem; padding: 1rem 1.15rem; background: linear-gradient(145deg, var(--service-panel), var(--service-panel-end)); }
+    .service-approach-item summary { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; color: #fff; font-weight: 700; list-style: none; }
+    .service-approach-item summary::-webkit-details-marker { display: none; }
+    .service-approach-item summary span { color: #e7c37b; }
+    .service-approach-item[open] summary { padding-bottom: .75rem; border-bottom: 1px solid var(--service-line); }
+    .service-approach-item p { margin: .75rem 0 0; font-size: .875rem; line-height: 1.55; }
+    .service-approach-item strong { color: #fff; }
+    .service-topics-heading { max-width: 42rem; }
+    .service-topics-heading .service-kicker { margin: 0 0 .8rem; color: #d6a7d9; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .service-topics-heading p:last-child { margin: 1rem 0 0; line-height: 1.6; }
+    .service-topic-grid { display: grid; gap: .85rem; margin-top: 2rem; }
+    .service-topic-card { position: relative; border: 1px solid var(--service-line); border-radius: 1.25rem; padding: 1.25rem; background: linear-gradient(145deg, color-mix(in srgb, var(--service-panel) 88%, transparent), color-mix(in srgb, var(--service-panel-end) 94%, transparent)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+    .service-topic-index { display: inline-grid; width: 1.8rem; height: 1.8rem; place-items: center; border: 1px solid rgb(183 121 187 / .65); border-radius: 50%; background: rgb(128 65 132 / .2); color: #e9c9eb; font-size: .65rem; font-weight: 700; }
+    .service-topic-card h3 { margin-top: .75rem; }
+    .service-topic-card ul { display: flex; flex-wrap: wrap; gap: .45rem; margin: .85rem 0 0; padding: 0; list-style: none; }
+    .service-topic-card li { border: 1px solid rgb(255 255 255 / .12); border-radius: 999px; padding: .35rem .65rem; background: rgb(255 255 255 / .045); color: #e6dccd; font-size: .78rem; line-height: 1.35; }
+    .service-topic-note { margin: 1.25rem 0 0; border-left: 2px solid #b779bb; padding: .25rem 0 .25rem .85rem; color: #d9d2b6 !important; font-size: .82rem; line-height: 1.55; }
     .service-steps { padding: 5rem 0; background: linear-gradient(135deg, var(--service-deep), var(--service-middle)); }
     .service-steps-shell { max-width: 768px; }
     .service-steps-shell > h2 { text-align: center; }
@@ -224,14 +321,15 @@ const serviceStyle = `--service-deep:${palette.deep};--service-middle:${palette.
     .service-final-copy { max-width: 40rem; margin-inline: auto; }
     .service-final-copy p { margin: 1rem 0 1.5rem; font-size: 1.05rem; }
     .service-final-copy .service-agenda-action { min-width: 12rem; }
-    @media (min-width: 640px) { .service-hero { min-height: 720px; } .service-hero-content, .service-hero-actions-mobile, .service-shell { width: min(100% - 3rem, 1152px); } .service-hero-content { padding-top: 8rem; } .service-hero-actions-mobile { bottom: 4rem; } .service-hero-actions { grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; } .service-hero-actions-mobile { display: grid; } .service-infographic { padding: 3rem; border-radius: 2.5rem; } .service-intro-image { height: 20rem; } }
+    @media (min-width: 640px) { .service-hero { min-height: 720px; } .service-hero-content, .service-hero-actions-mobile, .service-shell { width: min(100% - 3rem, 1152px); } .service-hero-content { padding-top: 8rem; } .service-hero-actions-mobile { bottom: 4rem; } .service-hero-actions { grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; } .service-hero-actions-mobile { display: grid; } .service-infographic { padding: 3rem; border-radius: 2.5rem; } .service-intro-image { height: 20rem; } .service-intake-card { grid-template-columns: .85fr 1.15fr; align-items: center; gap: 2rem; padding: 1.75rem 2rem; } .service-intake-details { border-top: 0; border-left: 1px solid var(--service-line); padding: .25rem 0 .25rem 2rem; } }
     @media (min-width: 768px) {
       .service-category { font-size: 1.125rem; letter-spacing: .22em; }
       .service-hero h1 { font-size: clamp(4.5rem, 11vw, 6rem); }
       .service-benefit-grid, .service-testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+      .service-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .service-benefit-point:nth-last-child(2) { border-bottom: 0; }
     }
-    @media (min-width: 1024px) { .service-hero { min-height: 100vh; } .service-hero-content { width: min(100% - 4rem, 1440px); display: flex; min-height: 100vh; flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 0; } .service-category { font-size: 1.25rem; } .service-hero h1 { font-size: clamp(5.5rem, 7vw, 8rem); } .service-hero-actions-desktop { display: flex; } .service-hero-actions-mobile { display: none; } .service-hero-actions .service-agenda-action, .service-hero-actions .service-secondary-action { min-height: 3.75rem; padding-inline: 2.25rem; font-size: 1.1rem; } .service-shell { width: min(100% - 4rem, 1152px); } .service-intro-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } .service-intro-image { height: 25rem; } .service-testimonial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .service-hero { min-height: 100vh; } .service-hero-content { width: min(100% - 4rem, 1440px); display: flex; min-height: 100vh; flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 0; } .service-category { font-size: 1.25rem; } .service-hero h1 { font-size: clamp(5.5rem, 7vw, 8rem); } .service-hero-actions-desktop { display: flex; } .service-hero-actions-mobile { display: none; } .service-hero-actions .service-agenda-action, .service-hero-actions .service-secondary-action { min-height: 3.75rem; padding-inline: 2.25rem; font-size: 1.1rem; } .service-shell { width: min(100% - 4rem, 1152px); } .service-intro-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } .service-intro-image { height: 25rem; } .service-testimonial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .service-topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   </style>
 
   <script>
